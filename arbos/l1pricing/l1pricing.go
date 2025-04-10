@@ -461,6 +461,9 @@ func (ps *L1PricingState) UpdateForBatchPosterSpending(
 		if err != nil {
 			return err
 		}
+		if inertia == 0 {
+			return errors.New("inertia cannot be 0")
+		}
 		equilUnits, err := ps.EquilibrationUnits()
 		if err != nil {
 			return err
